@@ -20,7 +20,7 @@ The secondary only turns off its display. It does not sleep, so Luna stays conne
 ## Setup
 
 1. On the secondary: turn on Remote Login (System Settings → General → Sharing).
-2. On the host: `bash setup.sh <user>@<secondary>.local` (for example `bash setup.sh eirik@Eiriks-iMac.local`). Use the `.local` name, not an IP address.
+2. On the host: `bash setup.sh <user>@<secondary>.local` (for example `bash setup.sh user@My-iMac.local`). Use the `.local` name, not an IP address.
 3. Give Hammerspoon Accessibility permission.
 4. Test: `pmset displaysleepnow` on the host, wait 30 s, then wake the host.
 
@@ -42,4 +42,4 @@ shellcheck setup.sh
 
 ## License
 
-Private. All rights reserved.
+MIT. See [LICENSE](LICENSE).

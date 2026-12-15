@@ -3,7 +3,7 @@
 # secondary Mac's display turns off; when it wakes, the secondary's display
 # turns on again. The secondary stays awake, so Luna stays connected.
 # Usage: bash setup.sh <user>@<secondary-ip-or-name.local>
-# Example: bash setup.sh eirik@Eiriks-iMac.local
+# Example: bash setup.sh user@My-iMac.local
 # Prereq: Remote Login is ON on the secondary (System Settings > General > Sharing).
 set -euo pipefail
 
