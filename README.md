@@ -43,3 +43,46 @@ shellcheck setup.sh
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Optional Luna CPU watchdog
+
+On the host, Luna Display 5.3.9 once used a full core while its USB listener
+repeatedly checked for events. Relaunching cleared it. The listener also exists
+in 5.3.10. The trigger and whether it can recur after updating are unknown.
+
+To opt in, run the following from this repo on the host after setting up
+Hammerspoon. Building the small local helper requires Xcode Command Line Tools.
+
+```sh
+bash install-watchdog.sh
+```
+
+Choose **Reload Config** in Hammerspoon. The installer backs up your existing
+config to `~/.hammerspoon/init.lua.before-watchdog.bak` on first install.
+It leaves SSH and the sleep and wake hooks alone. You can rerun it after changes.
+
+Every minute the helper reads CPU counters for Luna and its USB listener.
+A graceful restart requires all of the following.
+
+- For at least five consecutive minutes, Luna averages over 75% of one core
+  in each interval and its USB listener uses at least 50% of a core.
+- Keyboard and mouse input has been idle for at least five minutes. Watching
+  a video can count as idle. A restart briefly disconnects the secondary.
+- The last restart attempt was at least one hour ago, even across config reloads.
+
+Changing processes or threads, missing samples and long sampling gaps reset
+the observation window. If Luna is closed or the listener cannot be identified,
+the watchdog leaves it alone. It waits up to 15 seconds for a graceful quit
+and never forces termination. It sends a notification and writes the outcome to
+`~/Library/Logs/luna-watchdog.log`. It does not verify reconnection on the iMac.
+
+To disable, remove the `lunaWatchdog = dofile(...)` line from
+`~/.hammerspoon/init.lua` and reload the config. The files
+`~/.hammerspoon/luna-cpu` and `~/.hammerspoon/luna-watchdog.lua` can then be removed.
+
+### Checks
+
+```sh
+shellcheck setup.sh install-watchdog.sh
+lua tests/watchdog.lua  # Lua 5.4 with a simulated clock and Hammerspoon API
+```
